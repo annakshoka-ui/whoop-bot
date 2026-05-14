@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности — WHOOP Personal Bot</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f7f5f0;
+      --surface:  #ffffff;
+      --text:     #1a1814;
+      --muted:    #6b6760;
+      --accent:   #2d5a3d;
+      --border:   #e2dfd8;
+      --serif:    'Instrument Serif', Georgia, serif;
+      --sans:     'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── header ── */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    header .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    header h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    header h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    header .meta {
+      margin-top: 0.8rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ── layout ── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* ── section ── */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2.4rem;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    section:nth-child(1) { animation-delay: 0.05s; }
+    section:nth-child(2) { animation-delay: 0.12s; }
+    section:nth-child(3) { animation-delay: 0.19s; }
+    section:nth-child(4) { animation-delay: 0.26s; }
+    section:nth-child(5) { animation-delay: 0.33s; }
+    section:nth-child(6) { animation-delay: 0.40s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    p { color: #3d3b36; margin-bottom: 0.8rem; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      padding-left: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    ul li {
+      color: #3d3b36;
+      margin-bottom: 0.35rem;
+    }
+
+    ul li::marker { color: var(--accent); }
+
+    strong { color: var(--text); font-weight: 500; }
+
+    /* ── highlight box ── */
+    .highlight {
+      background: #eef4f0;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+      color: #2a3f2f;
+    }
+
+    /* ── contact ── */
+    .contact-block {
+      background: var(--accent);
+      border-radius: 12px;
+      padding: 2rem 2.4rem;
+      color: #e8f0ea;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.5s ease 0.47s forwards;
+    }
+
+    .contact-block .section-num { color: #a8c9b0; }
+    .contact-block h2 { color: #ffffff; font-family: var(--serif); font-weight: 400; margin-bottom: 0.8rem; }
+    .contact-block p { color: #c8dece; margin-bottom: 0.4rem; }
+
+    /* ── footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Документ</p>
+  <h1>Политика <em>конфиденциальности</em></h1>
+  <p class="meta">WHOOP Personal Bot &nbsp;·&nbsp; Дата вступления в силу: <span id="date"></span></p>
+</header>
+
+<main>
+
+  <section>
+    <p class="section-num">§ 01</p>
+    <h2>Общие сведения</h2>
+    <p>Настоящая Политика конфиденциальности описывает, как персональный Telegram-бот (<strong>«Бот»</strong>) собирает, использует и защищает данные, получаемые через WHOOP API.</p>
+    <p>Бот является личным инструментом, разработанным исключительно для персонального использования владельцем. Он не является коммерческим сервисом и не предоставляет услуги третьим лицам.</p>
+    <div class="highlight">
+      Данные используются только для формирования персональных рекомендаций по здоровью и образу жизни и не передаются никому.
+    </div>
+  </section>
+
+  <section>
+    <p class="section-num">§ 02</p>
+    <h2>Какие данные собираются</h2>
+    <p>Бот запрашивает следующие данные через официальный WHOOP API:</p>
+    <ul>
+      <li>Данные восстановления (Recovery Score, HRV, ЧСС покоя)</li>
+      <li>Данные сна (длительность, стадии, эффективность)</li>
+      <li>Данные тренировок (нагрузка, тип активности)</li>
+      <li>Физиологические циклы (дневной Strain)</li>
+      <li>Базовый профиль (имя, email)</li>
+      <li>Параметры тела (рост, вес, максимальный пульс)</li>
+    </ul>
+    <p>Данные запрашиваются только в момент обращения пользователя к Боту и не хранятся постоянно на внешних серверах.</p>
+  </section>
+
+  <section>
+    <p class="section-num">§ 03</p>
+    <h2>Как используются данные</h2>
+    <p>Собранные данные используются исключительно для:</p>
+    <ul>
+      <li>Анализа состояния здоровья и физической формы пользователя</li>
+      <li>Формирования персональных рекомендаций по режиму дня, сну и тренировкам</li>
+      <li>Отображения сводки показателей в интерфейсе Telegram</li>
+    </ul>
+    <p>Данные <strong>не используются</strong> для рекламы, профилирования, продажи или передачи третьим лицам.</p>
+  </section>
+
+  <section>
+    <p class="section-num">§ 04</p>
+    <h2>Хранение и безопасность</h2>
+    <p>OAuth-токены доступа к WHOOP API хранятся локально на сервере, где запущен Бот, в зашифрованном виде. Доступ к серверу ограничен и защищён.</p>
+    <p>Данные здоровья <strong>не передаются</strong> и не сохраняются в базах данных третьих сторон. Запросы к Claude (Anthropic) содержат только агрегированные показатели без персональных идентификаторов.</p>
+  </section>
+
+  <section>
+    <p class="section-num">§ 05</p>
+    <h2>Права пользователя</h2>
+    <p>Пользователь в любой момент может:</p>
+    <ul>
+      <li>Отозвать доступ Бота к данным WHOOP через команду <strong>/disconnect</strong></li>
+      <li>Удалить свои токены из системы</li>
+      <li>Отозвать доступ приложения через настройки аккаунта WHOOP</li>
+    </ul>
+    <p>После отзыва доступа все хранимые токены удаляются, и Бот прекращает получать данные.</p>
+  </section>
+
+  <section>
+    <p class="section-num">§ 06</p>
+    <h2>Сторонние сервисы</h2>
+    <p>Бот взаимодействует со следующими сервисами:</p>
+    <ul>
+      <li><strong>WHOOP API</strong> — источник данных о здоровье. Политика конфиденциальности: whoop.com/privacy</li>
+      <li><strong>Anthropic Claude API</strong> — генерация рекомендаций. Политика: anthropic.com/privacy</li>
+      <li><strong>Telegram Bot API</strong> — интерфейс доставки сообщений. Политика: telegram.org/privacy</li>
+    </ul>
+    <p>Каждый из этих сервисов регулируется собственной политикой конфиденциальности.</p>
+  </section>
+
+  <div class="contact-block">
+    <p class="section-num">§ 07</p>
+    <h2>Контакт</h2>
+    <p>По вопросам, связанным с обработкой данных, обращайтесь к владельцу Бота напрямую через Telegram.</p>
+    <p>Последнее обновление: <span id="date2"></span></p>
+  </div>
+
+</main>
+
+<footer>
+  WHOOP Personal Bot &nbsp;·&nbsp; Персональный фитнес-ассистент &nbsp;·&nbsp; Только для личного использования
+</footer>
+
+<script>
+  const d = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('date').textContent = d;
+  document.getElementById('date2').textContent = d;
+</script>
+
+</body>
+</html>
